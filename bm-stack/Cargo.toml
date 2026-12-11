@@ -23,7 +23,7 @@ defmt = ["dep:defmt", "bm-wire/defmt"]
 bm-wire = { path = "../bm-wire" }
 embassy-time = "0.5"
 embassy-futures = "0.1"
-embassy-sync = { version = "0.8", optional = true }
+embassy-sync = { version = "0.9", optional = true }
 heapless = { version = "0.9", default-features = false, optional = true }
 defmt = { version = "1", optional = true }
 
@@ -35,5 +35,5 @@ bm-stack = { path = ".", features = ["mock", "channel"] }
 # HAL and its executor.
 embassy-time = { version = "0.5", features = ["generic-queue-8"] }
 critical-section = { version = "1", features = ["std"] }
-embassy-sync = "0.8"
+embassy-sync = "0.9"
 heapless = "0.9"
