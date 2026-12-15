@@ -28,13 +28,13 @@ use bm_wire::bcmp::DeviceInfo;
 use bm_wire::configuration::Layout;
 use embassy_executor::Spawner;
 use embassy_stm32::exti::{self, ExtiInput};
-use embassy_stm32::flash::Flash as InternalFlash;
+use embassy_stm32::flash::{self, Flash as InternalFlash};
 use embassy_stm32::gpio::{Level, Output, Pull, Speed};
 use embassy_stm32::mode::{Async, Blocking};
 use embassy_stm32::spi::mode::Master;
 use embassy_stm32::spi::{self, Spi};
 use embassy_stm32::time::Hertz;
-use embassy_stm32::{bind_interrupts, dma, interrupt, peripherals};
+use embassy_stm32::{bind_interrupts, dma, peripherals};
 use embassy_time::{Delay, Timer};
 use embedded_hal_bus::spi::ExclusiveDevice;
 use static_cell::StaticCell;
@@ -64,7 +64,7 @@ bind_interrupts!(
     /// The interrupts the ADIN2111 needs: its `INT` line on EXTI8, and the
     /// two GPDMA channels SPI3 uses, as in `bm_mote_v1.0.ioc`.
     pub struct Irqs {
-        EXTI8 => exti::InterruptHandler<interrupt::typelevel::EXTI8>;
+        EXTI8 => exti::InterruptHandler<peripherals::EXTI8>;
         GPDMA1_CHANNEL12 => dma::InterruptHandler<peripherals::GPDMA1_CH12>;
         GPDMA1_CHANNEL13 => dma::InterruptHandler<peripherals::GPDMA1_CH13>;
     }
@@ -142,6 +142,7 @@ pub fn config() -> embassy_stm32::Config {
         source: PllSource::Msis,
         prediv: PllPreDiv::Div3,
         mul: PllMul::Mul10,
+        fracn: None,
         divp: Some(PllDiv::Div2),
         divq: Some(PllDiv::Div2),
         divr: Some(PllDiv::Div1),
@@ -183,14 +184,17 @@ pub async fn start(spawner: Spawner) -> Board {
     let node_id = node_id();
     let reset_reason = noinit::take_reset_reason();
     let rtc = DevkitRtc::new(p.RTC);
-    let slot = DevkitSlot::new(InternalFlash::new_blocking(p.FLASH));
+    let slot = DevkitSlot::new(InternalFlash::new_blocking(
+        p.FLASH,
+        flash::Config::default(),
+    ));
 
     // ADIN_PWR (PH1) drives the ADIN2111's load switches.
     let adin_power = Output::new(p.PH1, Level::High, Speed::Low);
     Timer::after_millis(ADIN_POWER_SETTLE_MS).await;
 
     let reset = Output::new(p.PA0, Level::Low, Speed::Low);
-    let int = ExtiInput::new(p.PB8, p.EXTI8, Pull::None, Irqs);
+    let int = ExtiInput::new_async(p.PB8, p.EXTI8, Pull::None, Irqs);
     let cs = Output::new(p.PA15, Level::High, Speed::High);
 
     let mut spi_config = spi::Config::default();

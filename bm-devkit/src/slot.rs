@@ -9,7 +9,8 @@ use bm_mcuboot::{Flash as McubootFlash, FlashError, Trailer};
 use bm_stack::{DfuSlot, NoInitRam};
 use bm_wire::bcmp::dfu_core::RebootInfo;
 use defmt::{info, warn};
-use embassy_stm32::flash::{Blocking, Flash};
+use embassy_stm32::flash::Flash;
+use embassy_stm32::mode::Blocking;
 use embassy_time::Instant;
 
 use crate::noinit::{self, NoInit, ResetReason};
