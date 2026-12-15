@@ -17,7 +17,13 @@ if [[ ${1:-} == --check ]]; then
   check=true
 fi
 
-out=$(dirname "$(ls -t target/debug/build/bm-wire-sys-*/out/libbm_core.a | head -1)")
+# Cargo 1.100 moved build-script output from build/<pkg>-<hash>/out to
+# build/<pkg>/<hash>/out; match both and take the newest.
+out=$(dirname "$(ls -t target/debug/build/bm-wire-sys{-*,/*}/out/libbm_core.a 2>/dev/null | head -1)")
+if [[ $out == . ]]; then
+  echo "no libbm_core.a under target/debug/build; run cargo build first" >&2
+  exit 2
+fi
 archives=("$out/libbm_core.a" "$out/libbm_core_release.a")
 echo "archives: ${archives[*]}"
 
