@@ -204,7 +204,7 @@ impl Adin2111Phy<'_> {
     /// Hand the driver empty buffers until it has all it asks for. It cannot
     /// receive a frame it has no buffer for.
     fn refill_rx(&mut self) {
-        while self.device.rx_wanted() > 0 {
+        while self.device.rx_wanted().count > 0 {
             let Some(buf) = self.pool.alloc() else { break };
             self.device.rx_give(buf);
         }

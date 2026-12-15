@@ -2,9 +2,8 @@
 name = "bm-phy-adin2111"
 version = "0.1.0"
 edition = "2024"
-# Its own workspace, so it repeats what the root one says. Same number, and
-# here it is a hard floor rather than a policy: `cfg_select!` is 1.97.
-rust-version = "1.97"
+# Its own workspace, so it repeats what the root one says.
+rust-version = "1.100"
 license = "Apache-2.0"
 publish = false
 description = "bm-stack Phy for the ADIN2111 over OPEN Alliance TC6 SPI"
@@ -52,7 +51,7 @@ branch = "main"
 # with `cargo update -p embassy-net-adin1110`.
 [dependencies.xarxa]
 git = "https://github.com/embassy-rs/xarxa"
-rev = "93228f1ec64720122016be52be4671e413fa92a9"
+rev = "b13f21360587d4e021c9798a49e7a0d36468f693"
 default-features = false
 features = ["medium-ethernet", "ipv6"]
 

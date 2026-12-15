@@ -154,7 +154,7 @@ dependencies = [
  "embedded-hal 1.0.0",
  "embedded-hal-async",
  "heapless",
- "xarxa-driver 0.1.0 (git+https://github.com/embassy-rs/xarxa?rev=b13f21360587d4e021c9798a49e7a0d36468f693)",
+ "xarxa-driver",
 ]
 
 [[package]]
@@ -163,7 +163,7 @@ version = "0.4.0"
 source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
 dependencies = [
  "embassy-sync",
- "xarxa-driver 0.1.0 (git+https://github.com/embassy-rs/xarxa?rev=b13f21360587d4e021c9798a49e7a0d36468f693)",
+ "xarxa-driver",
 ]
 
 [[package]]
@@ -430,22 +430,14 @@ checksum = "6a02e4885ed3bc0f2de90ea6dd45ebcbb66dacffe03547fadbb0eeae2770887d"
 [[package]]
 name = "xarxa"
 version = "0.1.0"
-source = "git+https://github.com/embassy-rs/xarxa?rev=93228f1ec64720122016be52be4671e413fa92a9#93228f1ec64720122016be52be4671e413fa92a9"
+source = "git+https://github.com/embassy-rs/xarxa?rev=b13f21360587d4e021c9798a49e7a0d36468f693#b13f21360587d4e021c9798a49e7a0d36468f693"
 dependencies = [
  "bitflags 2.13.2",
  "byteorder",
  "critical-section",
  "document-features",
  "heapless",
- "xarxa-driver 0.1.0 (git+https://github.com/embassy-rs/xarxa?rev=93228f1ec64720122016be52be4671e413fa92a9)",
-]
-
-[[package]]
-name = "xarxa-driver"
-version = "0.1.0"
-source = "git+https://github.com/embassy-rs/xarxa?rev=93228f1ec64720122016be52be4671e413fa92a9#93228f1ec64720122016be52be4671e413fa92a9"
-dependencies = [
- "document-features",
+ "xarxa-driver",
 ]
 
 [[package]]
