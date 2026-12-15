@@ -1,4 +1,5 @@
-# bm-phy-adin2111's pin, for its reason: `xarxa-driver` uses `cfg_select!`.
+# bm-phy-adin2111's pin. A hard floor here: embassy-embedded-hal uses
+# `core::mem::DropGuard`, stable from 1.100.
 [toolchain]
-channel = "1.97"
+channel = "1.100"
 targets = ["thumbv8m.main-none-eabihf"]

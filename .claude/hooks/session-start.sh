@@ -3,7 +3,7 @@
 # Everything a fresh container needs before `cargo test` will even start.
 #
 # This is CLAUDE.md's "Setting up a fresh sandbox" section, executed instead of
-# read. The repo's MSRV (1.97, embassy's number) is routinely newer than the
+# read. The repo's MSRV (1.100, embassy's number) is routinely newer than the
 # stable toolchain a container image ships with, and until that is fixed
 # *nothing* builds -- cargo refuses the whole workspace with "rustc N is not
 # supported by the following package". The `bm_core` submodule has the same

@@ -202,7 +202,7 @@ impl<SPI: SpiDevice, D: DelayNs> W25<SPI, D> {
             self.bus.read(base, &mut self.sector)?;
             self.sector[start..start + n].copy_from_slice(&data[..n]);
             self.bus.erase_sector(base)?;
-            for (i, page) in self.sector.chunks_exact(PAGE_SIZE).enumerate() {
+            for (i, page) in self.sector.as_chunks::<PAGE_SIZE>().0.iter().enumerate() {
                 self.bus.program_page(base + (i * PAGE_SIZE) as u32, page)?;
             }
 

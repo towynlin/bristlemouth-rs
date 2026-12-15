@@ -22,7 +22,7 @@ use embassy_stm32::pac::rtc::regs::Shiftr;
 use embassy_stm32::pac::rtc::vals::Key;
 use embassy_stm32::pac::{RTC, TAMP};
 use embassy_stm32::peripherals;
-use embassy_stm32::rtc::{DateTime, DayOfWeek, RtcConfig};
+use embassy_stm32::rtc::{RawDateTime, RtcConfig};
 
 /// `RTC_SET_MAGIC`, written to backup register 0 once the clock is set.
 pub const RTC_SET_MAGIC: u32 = 0x836A_20DD;
@@ -35,7 +35,7 @@ const MONTH_DAYS: [u8; 12] = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 /// The dev kit's RTC.
 pub struct DevkitRtc {
-    rtc: embassy_stm32::rtc::Rtc,
+    rtc: embassy_stm32::rtc::Rtc<'static>,
 }
 
 impl DevkitRtc {
@@ -47,7 +47,7 @@ impl DevkitRtc {
     #[must_use]
     pub fn new(rtc: Peri<'static, peripherals::RTC>) -> Self {
         // 32768 Hz / 256 Hz: PREDIV_A 127, PREDIV_S 255, as `stm32_rtc.c:51`.
-        let (rtc, _) = embassy_stm32::rtc::Rtc::new(rtc, RtcConfig::default());
+        let rtc = embassy_stm32::rtc::Rtc::new(rtc, RtcConfig::default());
         Self { rtc }
     }
 
@@ -84,21 +84,26 @@ impl Rtc for DevkitRtc {
         if !(2000..=2099).contains(&t.year) {
             return false;
         }
-        let Ok(datetime) = DateTime::from(
-            t.year,
-            t.month,
-            t.day,
-            DayOfWeek::Monday,
-            t.hour,
-            t.minute,
-            t.second,
-            0,
-        ) else {
-            return false;
-        };
-        if self.rtc.set_datetime(datetime).is_err() {
+        // The ranges embassy's `DateTime::from` checked before `set_raw`
+        // replaced `set_datetime`; `set_raw` writes whatever it is given.
+        if !(1..=12).contains(&t.month)
+            || !(1..=31).contains(&t.day)
+            || t.hour > 23
+            || t.minute > 59
+            || t.second > 59
+        {
             return false;
         }
+        self.rtc.set_raw(RawDateTime {
+            year: (t.year - 2000) as u8,
+            month: t.month,
+            day: t.day,
+            day_of_week: 1, // Monday
+            hour: t.hour,
+            minute: t.minute,
+            second: t.second,
+            subsecond: 0,
+        });
 
         // Setting TR resets SSR to PREDIV_S, so the clock is advanced by `ms`:
         // add one second, subtract `adjust` ticks. `LL_RTC_TIME_Synchronize`

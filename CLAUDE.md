@@ -201,7 +201,7 @@ cargo build -p bm-mcuboot --target thumbv8m.main-none-eabihf
 cd bm-phy-adin2111 && cargo test                           # own workspace, needs network
 cd bm-phy-adin2111 && cargo build --target thumbv8m.main-none-eabihf
 cd bm-devkit && cargo build && ./build.sh --release       # own workspace, thumb only; ELFs and .dfu.bin
-cargo +1.97 check --workspace --all-targets                # the declared MSRV
+cargo +1.100 check --workspace --all-targets               # the declared MSRV
 cargo tree -p bm-wire                                      # only cbor2, serde, serde_core, by default
 cargo tree -p bm-mcuboot                                   # no dependencies, by default
 ./bm-wire-sys/scripts/check_symbols.sh --check             # only libc may be unresolved
@@ -233,9 +233,9 @@ with the `std` feature off. `.github/workflows/ci.yml` is the whole of it.
 Fuzzing is the exception — `cargo test` replays the committed seeds, and
 `fuzz.yml` does open-ended runs nightly and on demand.
 
-MSRV is 1.97, declared in `[workspace.package]` and repeated in
+MSRV is 1.100, declared in `[workspace.package]` and repeated in
 bm-phy-adin2111's manifest. It is embassy's number: embassy promises only that
-it compiles on the latest stable, `bm-stack` depends on embassy-time, and 1.97
+it compiles on the latest stable, `bm-stack` depends on embassy-time, and 1.100
 is the channel embassy's `rust-toolchain.toml` pins. Bump both manifests when
 embassy bumps.
 
@@ -258,7 +258,7 @@ into `bm-wire/fuzz/seeds/<target>/`, where `cargo test` will replay it.
 
 ## Setting up a fresh sandbox
 
-A container often ships a stable toolchain older than the 1.97 MSRV, and then
+A container often ships a stable toolchain older than the 1.100 MSRV, and then
 nothing builds: `cargo test` reports "rustc N is not supported by the following
 package". That is a stale image, not a repo problem, and the MSRV is not up for
 discussion.

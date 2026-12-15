@@ -30,7 +30,7 @@ crates.io releases.
 
 ## Getting started
 
-Rust 1.97 or later, `libclang` for bindgen, and the submodules:
+Rust 1.100 or later, `libclang` for bindgen, and the submodules:
 
 ```
 git submodule update --init --recursive bm-wire-sys/vendor/bm_core

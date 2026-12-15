@@ -1,6 +1,4 @@
-# The repo's MSRV, and the channel embassy itself pins. A hard floor here:
-# `xarxa-driver`, which the driver's `packetmeta-id` feature pulls in, uses
-# `cfg_select!`.
+# The repo's MSRV, and the channel embassy itself pins.
 [toolchain]
-channel = "1.97"
+channel = "1.100"
 targets = ["thumbv8m.main-none-eabihf"]

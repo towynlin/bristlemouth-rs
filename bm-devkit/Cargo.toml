@@ -3,7 +3,7 @@ name = "bm-devkit"
 version = "0.1.0"
 edition = "2024"
 # Its own workspace, so it repeats the root's number; see bm-phy-adin2111.
-rust-version = "1.97"
+rust-version = "1.100"
 license = "Apache-2.0"
 publish = false
 description = "Board support for the Bristlemouth dev kit's mote: STM32U575 and ADIN2111"
@@ -51,7 +51,7 @@ static_cell = "2"
 [dependencies.embassy-stm32]
 git = "https://github.com/embassy-rs/embassy"
 branch = "main"
-features = ["defmt", "stm32u575ci", "time-driver-any", "exti", "unstable-pac"]
+features = ["defmt", "stm32u575ci", "time-driver-any", "unstable-pac"]
 
 [dependencies.embassy-executor]
 git = "https://github.com/embassy-rs/embassy"
