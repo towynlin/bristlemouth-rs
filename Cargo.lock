@@ -150,9 +150,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 
 [[package]]
 name = "cbor2"
-version = "1.2.1"
+version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d102253de39ed7b932b0805a1a98b3c46c84e79c5e110b2fc1d060500aec65cd"
+checksum = "b5f80eea168c19f5277952e42237493c95491f71f98e25e870c7e99a67301d36"
 dependencies = [
  "serde",
 ]
