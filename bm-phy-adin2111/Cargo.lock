@@ -76,9 +76,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 
 [[package]]
 name = "cbor2"
-version = "1.2.0"
+version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69ec5b9b6d704f65fbc05a5c3a669d7ed5f59891c0d895d9c0252d0f1cba6cc8"
+checksum = "b5f80eea168c19f5277952e42237493c95491f71f98e25e870c7e99a67301d36"
 dependencies = [
  "serde",
 ]
@@ -132,7 +132,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor-timer-queue"
 version = "0.1.1"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "unitrait",
 ]
@@ -140,12 +140,12 @@ dependencies = [
 [[package]]
 name = "embassy-futures"
 version = "0.1.2"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 
 [[package]]
 name = "embassy-net-adin1110"
 version = "0.4.0"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "bitfield",
  "embassy-futures",
@@ -154,34 +154,35 @@ dependencies = [
  "embedded-hal 1.0.0",
  "embedded-hal-async",
  "heapless",
- "xarxa-driver",
+ "xarxa-driver 0.2.0",
 ]
 
 [[package]]
 name = "embassy-net-driver-channel"
-version = "0.4.0"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+version = "0.5.0"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "embassy-sync",
- "xarxa-driver",
+ "xarxa-driver 0.2.0",
 ]
 
 [[package]]
 name = "embassy-sync"
-version = "0.8.0"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+version = "0.9.0"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "critical-section",
  "embedded-io-async",
  "futures-core",
  "futures-sink",
  "heapless",
+ "mutex-traits",
 ]
 
 [[package]]
 name = "embassy-time"
-version = "0.5.1"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+version = "0.5.2"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "critical-section",
  "document-features",
@@ -195,8 +196,8 @@ dependencies = [
 
 [[package]]
 name = "embassy-time-driver"
-version = "0.2.2"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+version = "0.2.3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "document-features",
 ]
@@ -204,7 +205,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-queue-utils"
 version = "0.3.2"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#b5c273deb0d4dbd7422caf980fb65f7638e8283f"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "embassy-executor-timer-queue",
  "heapless",
@@ -286,6 +287,12 @@ name = "litrs"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "11d3d7f243d5c5a8b9bb5d6dd2b1602c0cb0b9db1621bafc7ed66e35ff9fe092"
+
+[[package]]
+name = "mutex-traits"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3929f2b5633d29cf7b6624992e5f3c1e9334f1193423e12d17be4faf678cde3f"
 
 [[package]]
 name = "nb"
@@ -437,13 +444,22 @@ dependencies = [
  "critical-section",
  "document-features",
  "heapless",
- "xarxa-driver",
+ "xarxa-driver 0.1.0",
 ]
 
 [[package]]
 name = "xarxa-driver"
 version = "0.1.0"
 source = "git+https://github.com/embassy-rs/xarxa?rev=b13f21360587d4e021c9798a49e7a0d36468f693#b13f21360587d4e021c9798a49e7a0d36468f693"
+dependencies = [
+ "document-features",
+]
+
+[[package]]
+name = "xarxa-driver"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "62f8d7643968c61ee94501a2ca16fe40d24354aeaa17168422000567056f9a15"
 dependencies = [
  "document-features",
 ]
