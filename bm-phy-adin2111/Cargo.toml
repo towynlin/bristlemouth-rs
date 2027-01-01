@@ -39,19 +39,16 @@ features = ["tc6", "packetmeta-id"]
 
 # The packet type the driver and this crate exchange, reached through
 # `embassy_net_driver_channel::driver` (a re-export of `xarxa-driver`). Same
-# git source as the driver's own dependency, so Cargo resolves one crate and
-# the xarxa rev is whatever embassy main pins. The driver's `packetmeta-id`
+# git source as the driver's own dependency, so Cargo resolves one crate. The driver's `packetmeta-id`
 # feature enables `xarxa-driver/packetmeta-id`.
 [dependencies.embassy-net-driver-channel]
 git = "https://github.com/embassy-rs/embassy"
 branch = "main"
 
-# The packet pool trait and `StaticPool`. `rev` must equal the one embassy main
-# pins in embassy-net-driver-channel, or two `PacketBuf` types coexist; bump it
-# with `cargo update -p embassy-net-adin1110`.
+# The packet pool trait and `StaticPool`. Its `xarxa-driver` must be the version
+# embassy-net-driver-channel depends on, or two `PacketBuf` types coexist.
 [dependencies.xarxa]
-git = "https://github.com/embassy-rs/xarxa"
-rev = "b13f21360587d4e021c9798a49e7a0d36468f693"
+version = "0.15"
 default-features = false
 features = ["medium-ethernet", "ipv6"]
 
