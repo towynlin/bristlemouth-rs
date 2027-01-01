@@ -154,7 +154,7 @@ dependencies = [
  "embedded-hal 1.0.0",
  "embedded-hal-async",
  "heapless",
- "xarxa-driver 0.2.0",
+ "xarxa-driver",
 ]
 
 [[package]]
@@ -163,7 +163,7 @@ version = "0.5.0"
 source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
 dependencies = [
  "embassy-sync",
- "xarxa-driver 0.2.0",
+ "xarxa-driver",
 ]
 
 [[package]]
@@ -436,23 +436,16 @@ checksum = "6a02e4885ed3bc0f2de90ea6dd45ebcbb66dacffe03547fadbb0eeae2770887d"
 
 [[package]]
 name = "xarxa"
-version = "0.1.0"
-source = "git+https://github.com/embassy-rs/xarxa?rev=b13f21360587d4e021c9798a49e7a0d36468f693#b13f21360587d4e021c9798a49e7a0d36468f693"
+version = "0.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "96c832cbeebb460dd3e339ef1b29a003ced571ad5d45321d4c680f997c49626a"
 dependencies = [
  "bitflags 2.13.2",
  "byteorder",
  "critical-section",
  "document-features",
  "heapless",
- "xarxa-driver 0.1.0",
-]
-
-[[package]]
-name = "xarxa-driver"
-version = "0.1.0"
-source = "git+https://github.com/embassy-rs/xarxa?rev=b13f21360587d4e021c9798a49e7a0d36468f693#b13f21360587d4e021c9798a49e7a0d36468f693"
-dependencies = [
- "document-features",
+ "xarxa-driver",
 ]
 
 [[package]]

@@ -2,8 +2,8 @@
 # are not reachable from the root lockfile.
 #
 # The PHY follows embassy main by git branch (see bm-phy-adin2111/Cargo.toml);
-# dependabot bumps the locked commit. xarxa-driver is reached through
-# embassy-net-driver-channel's re-export, so its rev moves with embassy.
+# dependabot bumps the locked commit. Its xarxa version must use the same
+# xarxa-driver as embassy-net-driver-channel, so the two move together.
 version: 2
 updates:
   - package-ecosystem: cargo
