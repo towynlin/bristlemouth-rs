@@ -76,9 +76,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 
 [[package]]
 name = "cbor2"
-version = "1.3.0"
+version = "1.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5f80eea168c19f5277952e42237493c95491f71f98e25e870c7e99a67301d36"
+checksum = "c5e813830189800c8345f9d5e05dc6f3011715827436a376bbcddc073da61a65"
 dependencies = [
  "serde",
 ]
@@ -132,7 +132,7 @@ dependencies = [
 [[package]]
 name = "embassy-executor-timer-queue"
 version = "0.1.1"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 dependencies = [
  "unitrait",
 ]
@@ -140,12 +140,12 @@ dependencies = [
 [[package]]
 name = "embassy-futures"
 version = "0.1.2"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 
 [[package]]
 name = "embassy-net-adin1110"
 version = "0.4.0"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 dependencies = [
  "bitfield",
  "embassy-futures",
@@ -160,7 +160,7 @@ dependencies = [
 [[package]]
 name = "embassy-net-driver-channel"
 version = "0.5.0"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 dependencies = [
  "embassy-sync",
  "xarxa-driver",
@@ -169,7 +169,7 @@ dependencies = [
 [[package]]
 name = "embassy-sync"
 version = "0.9.0"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 dependencies = [
  "critical-section",
  "embedded-io-async",
@@ -182,7 +182,7 @@ dependencies = [
 [[package]]
 name = "embassy-time"
 version = "0.5.2"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 dependencies = [
  "critical-section",
  "document-features",
@@ -197,7 +197,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-driver"
 version = "0.2.3"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 dependencies = [
  "document-features",
 ]
@@ -205,7 +205,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-queue-utils"
 version = "0.3.2"
-source = "git+https://github.com/embassy-rs/embassy?branch=main#251511c33157cb886e1f4941aa7d9cde4a0951d3"
+source = "git+https://github.com/embassy-rs/embassy?branch=main#27fa688884dd97fd72225d6fa986630154e047c3"
 dependencies = [
  "embassy-executor-timer-queue",
  "heapless",

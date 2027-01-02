@@ -1,4 +1,4 @@
 # The repo's MSRV, and the channel embassy itself pins.
 [toolchain]
-channel = "1.100"
+channel = "1.101"
 targets = ["thumbv8m.main-none-eabihf"]
